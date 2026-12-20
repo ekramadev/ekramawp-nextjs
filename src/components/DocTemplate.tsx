@@ -81,7 +81,7 @@ export default async function DocTemplate({ slug, expectedCategory }: DocTemplat
 
   return (
     <article data-wpfe-section="" className="w-full min-h-screen bg-white pt-12 pb-20 px-5 flex flex-col items-center">
-      <div data-wpfe-container="content" className="w-full max-w-[700px]">
+      <div className="mx-auto w-full max-w-[740px] px-5">
 
         {/* --- 1. CATEGORY BADGE --- */}
         <div className="mb-4">
