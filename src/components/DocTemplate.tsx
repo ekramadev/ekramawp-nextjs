@@ -1,5 +1,6 @@
 import parse from "html-react-parser";
 import { notFound } from "next/navigation";
+import { fetchGraphQL } from "@/lib/wordpress";
 
 interface DocTemplateProps {
   slug: string;
@@ -33,24 +34,11 @@ async function getDocData(slug: string) {
   `;
 
   try {
-    const res = await fetch("https://admin.wpfedev.com/graphql", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
-        "X-Forwarded-For": "66.249.66.1"
-      },
-      body: JSON.stringify({ query, variables: { slug } }),
-      cache: "no-store",
-    });
-
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json.data?.post;
-
+    // Uses the same WordPress connection as the service pages.
+    const data = await fetchGraphQL(query, { slug });
+    return data?.post ?? null;
   } catch (error) {
-    console.error("❌ Fetch failed:", error);
+    console.error("Guide fetch failed:", error);
     return null;
   }
 }
